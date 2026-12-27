@@ -137,6 +137,7 @@ function wrap(){
  const pane=$('#compose');pane.hidden=false
  const label=a=>am?a.am:a.label,labels=tr(['Shape','Pattern','Paper','Ribbon'],['ቅርጽ','ጥለት','ቀለም','ሪባን'])
  pane.innerHTML='<small>'+tr('01 / 02　·　WRAPPING','፩ ከ ፪　·　መጠቅለያ')+'</small><h2>'+tr('Wrap your gift','ስጦታዎን ይጠቅልሉ')+'</h2><div class=grid>'+lists().map((l,i)=>'<label>'+labels[i]+'<select id="'+keys[i]+'">'+l.map(a=>'<option value="'+a.id+'" '+(draft.config[keys[i]]===a.id?'selected':'')+'>'+label(a)+'</option>').join('')+'</select></label>').join('')+'</div><div id=swatches></div><div class=row><button id="cancel">'+tr('Back','ተመለስ')+'</button><button id="next" class=primary>'+tr('Write note','መልዕክት ጻፍ')+'</button></div>'
+ pane.insertAdjacentHTML('beforeend','<iframe src="https://jami.bio/v1/widget/itzkira16" style="border:none; width:100%; min-height:360px;" title="Send a gift on Jami"></iframe>')
  scene?.setMode('wrap')
  function update(){
   scene?.showPreviewGift(draft.config)
