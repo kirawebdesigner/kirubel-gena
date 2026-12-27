@@ -170,7 +170,39 @@ function note(){
   try{
    const result=await api('gift',{name,message,id,color})
    room=result;finish();render()
-   popup(tr('Gift sealed ✦','ስጦታዎ ታሽጓል'),'<p>'+tr('Thank you! I’ll open your note on Gena morning.','አመሰግናለሁ! መልዕክትዎን የገና ዕለት ጠዋት እከፍታለሁ።')+'</p><iframe src="https://jami.bio/v1/widget/itzkira16" style="border:none; width:100%; min-height:360px;" title="Send a gift on Jami"></iframe><button id=done class=primary>'+tr('See the island','ደሴቱን ይመልከቱ')+'</button>')
+   popup(tr('Gift sealed ✦','ስጦታዎ ታሽጓል'),'<p>'+tr('Thank you! I’ll open your note on Gena morning.','አመሰግናለሁ! መልዕክትዎን የገና ዕለት ጠዋት እከፍታለሁ።')+'</p>'+(result.tipAmounts?.length?'':'<iframe src="https://jami.bio/v1/widget/itzkira16" style="border:none; width:100%; min-height:360px;" title="Send a gift on Jami"></iframe>')+'<button id=done class=primary>'+tr('See the island','ደሴቱን ይመልከቱ')+'</button>')
+   if(result.tipAmounts?.length){
+    const form=document.createElement('form')
+    form.style.cssText='border:1px solid #f4cf834d;border-radius:16px;padding:14px;margin-bottom:16px;background:#f4cf830a'
+    form.innerHTML='<label>'+tr('Optional Jami tip for Kirubel','ለኪሩቤል የፈቃድ ስጦታ')+'<select name="preset"></select></label><label hidden>'+tr('Custom amount (ETB, minimum 1,000)','የስጦታ መጠን (ቢያንስ 1,000 ብር)')+'<input name="custom" type="number" min="1000" step="1" inputmode="numeric" required disabled></label><button>'+tr('Continue to Jami','ወደ Jami ይቀጥሉ')+'</button><p role="status"></p>'
+    for(const value of result.tipAmounts)form.elements.preset.add(new Option(value+tr(' ETB',' ብር'),value))
+    const {preset,custom}=form.elements
+    preset.add(new Option(tr('Custom amount','ሌላ መጠን'),'custom'))
+    preset.onchange=()=>{
+     custom.disabled=custom.parentElement.hidden=preset.value!=='custom'
+     custom.parentElement.style.display=custom.disabled?'none':'block'
+     if(!custom.disabled)custom.focus()
+    }
+    preset.onchange()
+    $('#done').before(form)
+    form.onsubmit=async event=>{
+     event.preventDefault()
+     const button=form.querySelector('button')
+     if(button.disabled)return
+     const amount=preset.value==='custom'?custom.valueAsNumber:Number(preset.value)
+     button.disabled=preset.disabled=custom.disabled=true
+     const status=form.querySelector('p')
+     status.textContent=tr('Opening Jami…','Jami በመክፈት ላይ…')
+     try{
+      const {checkoutUrl}=await api('tip',{id,amount})
+      if(modal.open&&form.isConnected)location.assign(checkoutUrl)
+     }catch{
+      status.textContent=tr('Your gift is saved. Jami is unavailable. Try again or skip.','ስጦታዎ ተቀምጧል። Jami አልተገኘም። ይድገሙ ወይም ይለፉ።')
+      button.disabled=preset.disabled=false
+      custom.disabled=preset.value!=='custom'
+     }
+    }
+   }
    $('#done').onclick=()=>{modal.close();scene?.triggerBurstAtLatestGift()}
   }catch(e){
    $('#err').textContent=e.message==='409'?tr('Gift collection has closed or this gift was already sealed.','ስጦታ መቀበል ተዘግቷል ወይም ስጦታው ቀድሞ ታሽጓል።'):tr('Could not confirm delivery. Retry with the same note.','መላኩን ማረጋገጥ አልተቻለም። እንደገና ይሞክሩ።')
