@@ -83,6 +83,10 @@ function owner(){
 }
 function inbox(r){
  popup(tr('My gifts','ስጦታዎቼ')+' · '+r.gifts.length,'')
+ if(r.tips){
+  para(tr('Confirmed tips: ','የተረጋገጡ ስጦታዎች፦ ')+r.tips.total.toLocaleString('en-US')+tr(' ETB',' ብር'))
+  if(r.tips.unverified)para(tr('Some tips could not be verified. Reopen to retry.','አንዳንድ ስጦታዎች አልተረጋገጡም። እንደገና ይክፈቱ።'),'meta')
+ }
  if(!r.open){
   para(tr('Your notes open at midnight on January 7, 2027 in Addis Ababa.','መልዕክቶቹ ታኅሣሥ ፳፱ እኩለ ሌሊት ይከፈታሉ።'))
   const timer=para('');timer.id='timer'
@@ -106,6 +110,7 @@ function inbox(r){
  }else for(const gift of r.gifts){
   const item=document.createElement('article'),sender=document.createElement('strong')
   sender.textContent=gift.unavailable?tr('Reopen the inbox to retry','እንደገና ይሞክሩ'):gift.sender
+  if(gift.tipETB)sender.textContent+=' · '+gift.tipETB.toLocaleString('en-US')+tr(' ETB tip',' ብር ስጦታ')
   item.append(sender,document.createTextNode(gift.message||''));$('#body').append(item)
  }
 }
