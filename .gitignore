@@ -1,0 +1,15 @@
+node_modules/
+public/
+.vercel/
+.env*
+*.db
+*.db-*
+*.sqlite*
+*.log
+*.pem
+*.key
+*.zip
+*.tar.gz
+[Gg]ena-owner*
+*invitation*.txt
+.DS_Store
