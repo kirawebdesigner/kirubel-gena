@@ -170,7 +170,7 @@ function note(){
   try{
    const result=await api('gift',{name,message,id,color})
    room=result;finish();render()
-   popup(tr('Gift sealed ✦','ስጦታዎ ታሽጓል'),'<p>'+tr('Thank you! I’ll open your note on Gena morning.','አመሰግናለሁ! መልዕክትዎን የገና ዕለት ጠዋት እከፍታለሁ።')+'</p><p style="border:1px solid #f4cf834d;border-radius:16px;padding:18px 14px;text-align:center;background:#f4cf830a"><strong style="color:#ffda94">✦ '+tr('Melkam Gena!','መልካም ገና!')+' ✦</strong><br>'+tr('May your home be filled with peace and joy.','ቤትዎ በሰላምና በደስታ ይሞላ።')+'</p><button id=done class=primary>'+tr('See the island','ደሴቱን ይመልከቱ')+'</button>')
+   popup(tr('Gift sealed ✦','ስጦታዎ ታሽጓል'),'<p>'+tr('Thank you! I’ll open your note on Gena morning.','አመሰግናለሁ! መልዕክትዎን የገና ዕለት ጠዋት እከፍታለሁ።')+'</p><iframe src="https://jami.bio/v1/widget/itzkira16" style="border:none; width:100%; min-height:360px;" title="Send a gift on Jami"></iframe><button id=done class=primary>'+tr('See the island','ደሴቱን ይመልከቱ')+'</button>')
    $('#done').onclick=()=>{modal.close();scene?.triggerBurstAtLatestGift()}
   }catch(e){
    $('#err').textContent=e.message==='409'?tr('Gift collection has closed or this gift was already sealed.','ስጦታ መቀበል ተዘግቷል ወይም ስጦታው ቀድሞ ታሽጓል።'):tr('Could not confirm delivery. Retry with the same note.','መላኩን ማረጋገጥ አልተቻለም። እንደገና ይሞክሩ።')
