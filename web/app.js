@@ -137,7 +137,6 @@ function wrap(){
  const pane=$('#compose');pane.hidden=false
  const label=a=>am?a.am:a.label,labels=tr(['Shape','Pattern','Paper','Ribbon'],['ቅርጽ','ጥለት','ቀለም','ሪባን'])
  pane.innerHTML='<small>'+tr('01 / 02　·　WRAPPING','፩ ከ ፪　·　መጠቅለያ')+'</small><h2>'+tr('Wrap your gift','ስጦታዎን ይጠቅልሉ')+'</h2><div class=grid>'+lists().map((l,i)=>'<label>'+labels[i]+'<select id="'+keys[i]+'">'+l.map(a=>'<option value="'+a.id+'" '+(draft.config[keys[i]]===a.id?'selected':'')+'>'+label(a)+'</option>').join('')+'</select></label>').join('')+'</div><div id=swatches></div><div class=row><button id="cancel">'+tr('Back','ተመለስ')+'</button><button id="next" class=primary>'+tr('Write note','መልዕክት ጻፍ')+'</button></div>'
- pane.insertAdjacentHTML('beforeend','<iframe src="https://jami.bio/v1/widget/itzkira16" style="border:none; width:100%; min-height:360px;" title="Send a gift on Jami"></iframe>')
  scene?.setMode('wrap')
  function update(){
   scene?.showPreviewGift(draft.config)
@@ -171,7 +170,7 @@ function note(){
   try{
    const result=await api('gift',{name,message,id,color})
    room=result;finish();render()
-   popup(tr('Gift sealed ✦','ስጦታዎ ታሽጓል'),'<p>'+tr('Thank you! I’ll open your note on Gena morning.','አመሰግናለሁ! መልዕክትዎን የገና ዕለት ጠዋት እከፍታለሁ።')+'</p><button id=done class=primary>'+tr('See the island','ደሴቱን ይመልከቱ')+'</button>')
+   popup(tr('Gift sealed ✦','ስጦታዎ ታሽጓል'),'<p>'+tr('Thank you! I’ll open your note on Gena morning.','አመሰግናለሁ! መልዕክትዎን የገና ዕለት ጠዋት እከፍታለሁ።')+'</p><p style="border:1px solid #f4cf834d;border-radius:16px;padding:18px 14px;text-align:center;background:#f4cf830a"><strong style="color:#ffda94">✦ '+tr('Melkam Gena!','መልካም ገና!')+' ✦</strong><br>'+tr('May your home be filled with peace and joy.','ቤትዎ በሰላምና በደስታ ይሞላ።')+'</p><button id=done class=primary>'+tr('See the island','ደሴቱን ይመልከቱ')+'</button>')
    $('#done').onclick=()=>{modal.close();scene?.triggerBurstAtLatestGift()}
   }catch(e){
    $('#err').textContent=e.message==='409'?tr('Gift collection has closed or this gift was already sealed.','ስጦታ መቀበል ተዘግቷል ወይም ስጦታው ቀድሞ ታሽጓል።'):tr('Could not confirm delivery. Retry with the same note.','መላኩን ማረጋገጥ አልተቻለም። እንደገና ይሞክሩ።')
