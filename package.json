@@ -1,0 +1,23 @@
+{
+  "name": "gena-by-candlelight",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.mjs",
+    "demo": "node scripts/demo.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^6.0.1",
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource/noto-sans-ethiopic": "^6.0.0",
+    "@vercel/blob": "3.0.1",
+    "three": "0.172.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

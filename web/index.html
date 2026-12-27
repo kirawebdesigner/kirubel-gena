@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#11132d">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/mark.svg">
+<title>Gena by Candlelight · መልካም ገና</title>
+<link rel="preload" href="/cormorant-garamond-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="modulepreload" href="/island.js">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="4" rx="1"/><path d="M4 12v9h16v-9M12 8v13M12 8C3 8 4 2 7 2c2.4 0 4 3 5 6Zm0 0c9 0 8-6 5-6-2.4 0-4 3-5 6Z"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><path d="M5 5c-6 2-6 9 7 9s13-7 7-9M8 10l4 4-4 4"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M8 17V5l12-2v12M8 9l12-2"/><ellipse cx="5" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<header><div class="brand"><img src="/mark.svg" alt="" width="33" height="33">Gena</div>
+<nav>
+<button id="lang" lang="am">አማርኛ</button>
+<button id="sound" disabled aria-pressed="false"><svg><use href="#i-music"/></svg><span>Music</span></button>
+<button id="help" class="icon" aria-label="Help"><svg><use href="#i-info"/></svg></button>
+</nav></header>
+<div id="stage"><canvas id="island" aria-label="Bete Giyorgis, Lalibela"></canvas>
+<div id="hint"><svg><use href="#i-spin"/></svg><span>Drag to explore</span></div>
+</div>
+<main>
+<section id="welcome">
+ <div class="eyebrow"><span class="line"></span><span id="date">መልካም ገና</span></div>
+ <h1 id="title">Gena</h1>
+ <p id="intro" aria-live="polite">Lighting the candles…</p>
+ <div class="buttons">
+  <button id="give" class="primary" disabled><svg><use href="#i-gift"/></svg><span>Wrap a gift</span></button>
+  <button id="letter" hidden><svg><use href="#i-card"/></svg><span>My letter</span></button>
+ </div>
+ <div id="status"><svg><use href="#i-lock"/></svg><span id="count" aria-live="polite">Private celebration</span></div>
+</section>
+<section id="compose" hidden></section>
+</main>
+<div class="weave"></div>
+<dialog aria-labelledby="heading"><button class="icon" aria-label="Close" id="x"><svg><use href="#i-close"/></svg></button><div id="body"></div><div id="err" role="alert"></div></dialog>
+<noscript>Please enable JavaScript to unwrap your Gena invitation.</noscript>
+<script type="module" src="/app.js"></script>
+</body></html>
